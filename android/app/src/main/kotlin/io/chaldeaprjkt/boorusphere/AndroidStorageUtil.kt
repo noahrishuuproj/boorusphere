@@ -3,6 +3,7 @@ package io.chaldeaprjkt.boorusphere
 import StorageUtil
 import android.content.Context
 import android.content.Intent
+import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -29,6 +30,16 @@ class AndroidStorageUtil(private val context: Context) : StorageUtil {
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         println(uri)
         context.startActivity(intent)
+    }
+
+    override fun scanMedia(path: String) {
+        val file = File(path)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            @Suppress("DEPRECATION")
+            context.sendBroadcast(Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, Uri.fromFile(file)))
+        } else {
+            MediaScannerConnection.scanFile(context, arrayOf(file.toString()), null, null)
+        }
     }
 
     private fun uriOfPath(path: String): Uri {

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:boorusphere/pigeon/storage_util.pi.dart';
-import 'package:media_scanner/media_scanner.dart';
 import 'package:path/path.dart' as p;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -65,7 +64,7 @@ class SharedStorageHandle {
   }
 
   Future<void> rescan() async {
-    await MediaScanner.loadMedia(path: path);
+    await StorageUtil().scanMedia(path);
   }
 
   Future<void> hide(bool hide) async {
