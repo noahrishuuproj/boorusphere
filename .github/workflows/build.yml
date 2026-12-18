@@ -25,11 +25,16 @@ jobs:
           cat > ~/.gradle/init.d/maven-mirror.gradle <<'GRADLE'
           def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
           beforeSettings { settings ->
-              settings.pluginManagement.repositories { maven { url mirror } }
+              settings.pluginManagement.repositories { maven { url mirror }; gradlePluginPortal() }
+              settings.dependencyResolutionManagement.repositories { maven { url mirror } }
           }
-          allprojects {
-              buildscript { repositories { maven { url mirror } } }
-              repositories { maven { url mirror } }
+          settingsEvaluated { settings ->
+              if (settings.dependencyResolutionManagement.repositoriesMode.get() == RepositoriesMode.PREFER_PROJECT) {
+                  settings.gradle.allprojects {
+                      buildscript { repositories { maven { url mirror } } }
+                      repositories { maven { url mirror } }
+                  }
+              }
           }
           GRADLE
       - uses: subosito/flutter-action@v2
