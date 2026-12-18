@@ -25,6 +25,11 @@ android {
         buildConfig true
     }
 
+    lint {
+        // AGP 9 lint crashes on JDK 17 (calls the Java 21 List.removeLast()).
+        checkReleaseBuilds false
+    }
+
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }
