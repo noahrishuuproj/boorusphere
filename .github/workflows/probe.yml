@@ -1,0 +1,19 @@
+name: Probe (temporary)
+on:
+  push:
+    branches: [claude/clever-hawking-985lh4]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for ua in "Boorusphere/1.4.5" "Dart/3.10 (dart:io)"; do
+            for u in "https://danbooru.donmai.us/posts.json?tags=&page=1&limit=2" \
+                     "https://danbooru.donmai.us/tags.json?search[name_matches]=*cat*&search[order]=count&limit=2" \
+                     "https://gelbooru.com/index.php?page=dapi&s=post&q=index&tags=&pid=0&limit=2&json=1" \
+                     "https://gelbooru.com/index.php?page=dapi&s=tag&q=index&name_pattern=%cat%&orderby=count&limit=2&json=1"; do
+              echo "=== UA=$ua  $u"
+              curl -sS -g -A "$ua" -o body -w "HTTP %{http_code} %{content_type}\n" "$u"
+              head -c 400 body; echo
+            done
+          done
