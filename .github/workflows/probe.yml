@@ -28,12 +28,13 @@ jobs:
             adb shell pidof io.chaldeaprjkt.boorusphere || echo "PROCESS NOT RUNNING"
             adb exec-out screencap -p > s1.png || true
             adb shell wm size
-            adb shell input tap 270 700 || true
+            adb shell input tap 80 200 || true
             sleep 20
             adb exec-out screencap -p > s2.png || true
             adb shell pidof io.chaldeaprjkt.boorusphere || echo "PROCESS NOT RUNNING (after tap)"
             adb logcat -d -b crash > crash.txt || true
             adb logcat -d -s flutter:V > flutter.txt || true
+            echo "===== S1"; base64 -w0 s1.png; echo; echo "===== S2"; base64 -w0 s2.png; echo
             echo "===== CRASH BUFFER"; head -c 8000 crash.txt
             echo "===== FLUTTER"; head -c 8000 flutter.txt
       - uses: actions/upload-artifact@v4
