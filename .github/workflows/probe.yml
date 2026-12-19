@@ -1,0 +1,22 @@
+name: Probe (temporary)
+on:
+  push:
+    branches: [claude/clever-hawking-985lh4]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B="https://gelbooru.com/index.php?page=dapi&s=post&q=index&tags=cat&pid=0&limit=1&json=1"
+          BR="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36"
+          t() { echo "=== $1"; curl -sS -g -A "$2" -D h -o b "$3" -w "HTTP %{http_code}\n"; grep -iE "^(www-authenticate|server|cf-|set-cookie|x-)" h | head -5; head -c 400 b; echo; sleep 3; }
+          t "app UA, no key" "Boorusphere/1.4.5" "$B"
+          t "app UA, fake key" "Boorusphere/1.4.5" "$B&api_key=0123456789abcdef&user_id=12345"
+          t "browser UA, no key" "$BR" "$B"
+          t "browser UA, fake key" "$BR" "$B&api_key=0123456789abcdef&user_id=12345"
+          echo "=== DOCS"
+          curl -sS -A "$BR" "https://gelbooru.com/index.php?page=wiki&s=view&id=18780" | python3 -c "
+          import sys,re,html
+          t=sys.stdin.read()
+          t=re.sub(r'(?s)<(script|style).*?</\1>','',t); t=html.unescape(re.sub(r'<[^>]+>',' ',t)); t=re.sub(r'\s+',' ',t)
+          i=t.lower().find('api'); print(t[max(0,i-200):i+3500])"
