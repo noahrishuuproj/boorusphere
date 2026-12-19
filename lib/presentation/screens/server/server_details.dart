@@ -51,6 +51,8 @@ class ServerDetails extends HookConsumerWidget {
     final cSearchUrl = useTextEditingController(text: server.searchUrl);
     final cSuggestUrl = useTextEditingController(text: server.tagSuggestionUrl);
     final cPostUrl = useTextEditingController(text: server.postUrl);
+    final cApiKey = useTextEditingController(text: server.apiKey);
+    final cUserId = useTextEditingController(text: server.userId);
     final cSearchParser = useState(server.searchParserId);
     final cSuggestionParser = useState(server.suggestionParserId);
 
@@ -60,6 +62,8 @@ class ServerDetails extends HookConsumerWidget {
       cSearchUrl.text = server.searchUrl;
       cSuggestUrl.text = server.tagSuggestionUrl;
       cPostUrl.text = server.postUrl;
+      cApiKey.text = server.apiKey;
+      cUserId.text = server.userId;
       cSearchParser.value = server.searchParserId;
       cSuggestionParser.value = server.suggestionParserId;
     }, [server]);
@@ -90,6 +94,8 @@ class ServerDetails extends HookConsumerWidget {
         searchUrl: cSearchUrl.text,
         tagSuggestionUrl: cSuggestUrl.text,
         postUrl: cPostUrl.text,
+        apiKey: cApiKey.text.trim(),
+        userId: cUserId.text.trim(),
         searchParserId: cSearchParser.value,
         suggestionParserId: cSuggestionParser.value,
       );
@@ -208,6 +214,26 @@ class ServerDetails extends HookConsumerWidget {
                   decoration: InputDecoration(
                     border: const UnderlineInputBorder(),
                     labelText: context.t.serverQuery.post,
+                  ),
+                ),
+                TextFormField(
+                  controller: cApiKey,
+                  enableIMEPersonalizedLearning: false,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    border: const UnderlineInputBorder(),
+                    labelText: context.t.servers.apiKey,
+                    helperText: context.t.servers.apiKeyHint,
+                    helperMaxLines: 3,
+                  ),
+                ),
+                TextFormField(
+                  controller: cUserId,
+                  enableIMEPersonalizedLearning: false,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    border: const UnderlineInputBorder(),
+                    labelText: context.t.servers.userId,
                   ),
                 ),
               ],

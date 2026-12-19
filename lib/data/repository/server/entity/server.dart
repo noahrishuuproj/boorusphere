@@ -20,6 +20,8 @@ class Server with _$Server {
     @HiveField(8, defaultValue: '') @Default('') String alias,
     @HiveField(9, defaultValue: '') @Default('') String searchParserId,
     @HiveField(10, defaultValue: '') @Default('') String suggestionParserId,
+    @HiveField(11, defaultValue: '') @Default('') String apiKey,
+    @HiveField(12, defaultValue: '') @Default('') String userId,
   }) = _Server;
 
   factory Server.fromJson(Map<String, dynamic> json) => _$ServerFromJson(json);
@@ -42,15 +44,27 @@ class Server with _$Server {
     }
     tags = Uri.encodeComponent(tags.trim());
 
-    return '$homepage/$searchUrl'
+    return _withCredentials('$homepage/$searchUrl'
         .replaceAll('{tags}', tags)
         .replaceAll('{page-id}', '$page')
         .replaceAll('{post-offset}', (page * option.limit).toString())
-        .replaceAll('{post-limit}', '${option.limit}');
+        .replaceAll('{post-limit}', '${option.limit}'));
+  }
+
+  // Gelbooru requires api_key and user_id on its API requests
+  String _withCredentials(String url) {
+    if (apiKey.isEmpty && userId.isEmpty) {
+      return url;
+    }
+    final params = [
+      if (apiKey.isNotEmpty) 'api_key=${Uri.encodeQueryComponent(apiKey)}',
+      if (userId.isNotEmpty) 'user_id=${Uri.encodeQueryComponent(userId)}',
+    ].join('&');
+    return '$url${url.contains('?') ? '&' : '?'}$params';
   }
 
   String suggestionUrlsOf(String query) {
-    final url = '$homepage/$tagSuggestionUrl'
+    final url = _withCredentials('$homepage/$tagSuggestionUrl')
         .replaceAll('{post-limit}', '$tagSuggestionLimit')
         .replaceAll('{tag-limit}', '$tagSuggestionLimit');
 

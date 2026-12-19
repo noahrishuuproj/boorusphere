@@ -165,7 +165,10 @@
     "parser_type": {
       "search": "Search Parser",
       "suggestion": "Tag Suggestion Parser"
-    }
+    },
+    "api_key": "API Key",
+    "api_key_hint": "Optional. Gelbooru needs this: find your API key and user ID under My Account > Options on gelbooru.com",
+    "user_id": "User ID"
   },
   "server_query": {
     "title": "Query",
